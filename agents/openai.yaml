@@ -1,0 +1,4 @@
+interface:
+  display_name: "跨学科数学与科研创新"
+  short_description: "从具体问题主动寻找数学概念、几何结构和经典公式，推导并验证算法改进"
+  default_prompt: "用 $research-sprint 分析我的研究问题，从表示、几何或运算中找出关键缺口，主动跨学科检索适用的数学概念，推导一种改法并设计反例。"
