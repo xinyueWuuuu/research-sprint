@@ -6,12 +6,16 @@
 
 一个坐标 $\mu\in\mathbb R^3$ 只给出位置。把它换成局部各向异性高斯核，令 $R\in SO(3)$，三个尺度 $s_i>0$。
 
-$$\Sigma=R\operatorname{diag}(s_1^2,s_2^2,s_3^2)R^\top,\qquad
-G(x)=\exp[-\tfrac12(x-\mu)^\top\Sigma^{-1}(x-\mu)].$$
+$$
+\Sigma=R\mathrm{diag}(s_1^2,s_2^2,s_3^2)R^\top,\qquad
+G(x)=\exp[-\frac{1}{2}(x-\mu)^\top\Sigma^{-1}(x-\mu)].
+$$
 
 这让一个元素能表达中心、方向与沿不同主轴的覆盖范围。对世界坐标到像平面的映射 $\pi$ 在中心处做一阶展开，得近似屏幕协方差
 
-$$\Sigma_{\rm img}\approx J_\pi(\mu)\Sigma J_\pi(\mu)^\top,\qquad J_\pi\in\mathbb R^{2\times3}.$$
+$$
+\Sigma_{\rm img}\approx J_\pi(\mu)\Sigma J_\pi(\mu)^\top,\qquad J_\pi\in\mathbb R^{2\times3}.
+$$
 
 于是可以按二维椭圆的覆盖范围向邻近像素分配贡献。实际渲染还依赖颜色、不透明度、可见性、深度排序等。高斯核本身也没有给出唯一的真实表面。[Kerbl 等的原论文第 4 节](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/3d_gaussian_splatting_low.pdf#page=4)是已有方法，不能把它重新命名当作新贡献。
 
@@ -23,17 +27,21 @@ $$\Sigma_{\rm img}\approx J_\pi(\mu)\Sigma J_\pi(\mu)^\top,\qquad J_\pi\in\mathb
 
 矩阵线性插值 $M_t=(1-t)A+tB$ 在 $0\le t\le1$ 时仍正定。问题在于它按元素取平均，不能保证形状体积按比例平稳变化。把正定矩阵视为流形有多种度量。若认为共同的可逆线性坐标变换不应改变两者的相对距离，可选[仿射不变度量，表 5](https://arxiv.org/pdf/2109.05768#page=13)。
 
-$$g_P(U,V)=\operatorname{tr}(P^{-1}UP^{-1}V).$$
+$$
+g_P(U,V)=\mathrm{tr}(P^{-1}UP^{-1}V).
+$$
 
 这里 $P$ 是当前协方差，$U,V$ 是对称切向量。在 $A$ 处白化，把 $A$ 变成单位阵，把 $B$ 变成 $C=A^{-1/2}BA^{-1/2}$。沿单位阵到 $C$ 的测地线 $\exp(t\log C)=C^t$ 前进，再映回原坐标。
 
-$$\boxed{P_t=A^{1/2}(A^{-1/2}BA^{-1/2})^tA^{1/2}}.$$
+$$
+\boxed{P_t=A^{1/2}(A^{-1/2}BA^{-1/2})^tA^{1/2}}.
+$$
 
 取行列式可得 $\det P_t=(\det A)^{1-t}(\det B)^t$。固定马氏半径的椭球体积正比于 $\sqrt{\det P_t}$。因此两端体积相同时，途中体积也相同。矩阵幂通过对称特征分解计算。面片状的秩亏协方差不在这个空间内；对极小特征值截断时要报告阈值及敏感性。
 
 ## 第三步，主动找能否定这条路线的输入
 
-设 $A=\operatorname{diag}(9,1,1)$，$B=\operatorname{diag}(1,9,1)$。假设真实运动是绕 z 轴以恒定角速度正转 90°，中点应为 $R_{45°}AR_{45°}^\top$。比较中点形状，误差取相对该真值的 Frobenius 范数。
+设 `A=diag(9,1,1)`，`B=diag(1,9,1)`。假设真实运动是绕 z 轴以恒定角速度正转 90°，中点应为 $R_{45^\circ}AR_{45^\circ}^\top$。比较中点形状，误差取相对该真值的 Frobenius 范数。
 
 | 假设与路径 | 中点特征值 | 相对起点的体积倍数 | 中点误差 |
 | --- | --- | ---: | ---: |
