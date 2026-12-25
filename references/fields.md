@@ -8,7 +8,7 @@
 
 **排队论 · Little 定律。** [Little 原文](https://fisherp.scripts.mit.edu/wordpress/wp-content/uploads/2015/11/ContentServer.pdf)。稳定系统长期平均在系统数量 $L=\lambda W$，其中 $\lambda$ 是有效到达率，$W$ 是平均逗留时间。用在途请求数和完成率校核推理系统的均值延迟。对齐系统边界、丢弃规则和采样窗口。不能从均值等式推出尾延迟或因果机制。
 
-**合作博弈 · Shapley 值。** [Hajek，合作博弈](https://hajek.ece.illinois.edu/Papers/GameTheoryDec2017.pdf#page=113)。在均匀随机排列中，令 $P_i$ 为成员 $i$ 之前的集合，$\phi_i=E[v(P_i\cup\{i\})-v(P_i)]$。将一次删模块消融改为不同上下文的平均边际贡献。检查两个可替代模块是否被单次消融同时低估。先定义合法的缺失模块行为，估计时报告随机排列次数及波动。
+**合作博弈 · Shapley 值。** [Hajek，合作博弈](https://hajek.ece.illinois.edu/Papers/GameTheoryDec2017.pdf#page=113)。在均匀随机排列中，令 $P_i$ 为成员 $i$ 之前的集合，$\phi_i=E[v(P_i\cup\{i\})-v(P_i)]$。将一次删模块消融改为不同上下文的平均边际贡献。检查两个可替代模块是否被单次消融同时低估。先定义合法的缺失模块行为，再讨论排列平均能否按对称性合并。
 
 **组合优化 · 次模覆盖。** [Vondrák，贪心近似](https://theory.stanford.edu/~jvondrak/data/submod-tutorial-1.pdf#page=42)。若集合函数归一化、非负、单调且边际收益递减，在基数上限 $k$ 下每步取最大边际增益，最终 $f(S)\ge(1-1/e)f(S^*)$。用可见面元并集选择重建视角。若必须双视角共同出现才产出深度，收益可能互补，先用两个视角检查次模性再引用保证。
 
